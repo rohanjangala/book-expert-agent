@@ -37,4 +37,32 @@ Skills are shared. Your setup is yours. Keeping them apart means you can update 
 
 ---
 
-Add whatever helps you do your job. This is your cheat sheet.
+### Agent Management
+
+**Adding a Telegram Bot Agent:**
+
+To add a new agent bound to a specific Telegram bot account:
+
+1.  **Add Channel Account:**
+    ```bash
+    openclaw channels add --channel telegram --account <agent_id> --token <bot_token>
+    ```
+
+2.  **Add Agent & Bind:**
+    ```bash
+    openclaw agents add "<agent_id>" --workspace users-workspaces/<agent_id> --bind telegram:<agent_id> --non-interactive
+    ```
+    *(Note: Use `users-workspaces/` for new agents as per convention)*
+
+3.  **Configure Access (Allowlist):**
+    ```bash
+    openclaw config set channels.telegram.accounts.<agent_id>.dmPolicy allowlist
+    openclaw config set channels.telegram.accounts.<agent_id>.allowFrom '["<username>"]' --json
+    openclaw config set channels.telegram.accounts.<agent_id>.groupPolicy disabled
+    openclaw config set channels.telegram.accounts.<agent_id>.streamMode partial
+    ```
+
+4.  **Restart Gateway:**
+    ```bash
+    openclaw gateway restart
+    ```
